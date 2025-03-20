@@ -6,7 +6,7 @@
 /*   By: zasoulai <zasoulai@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:18:31 by zasoulai          #+#    #+#             */
-/*   Updated: 2025/03/20 11:07:12 by zasoulai         ###   ########.fr       */
+/*   Updated: 2025/03/20 11:21:52 by zasoulai         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,6 +47,8 @@ int	main(void)
 	act.sa_sigaction = signal_handler;
 	act.sa_flags = SA_SIGINFO;
 	n = sigemptyset(&act.sa_mask);
+	if (n == -1)
+		return (1);
 	n = sigaction(SIGUSR2, &act, NULL);
 	n = sigaction(SIGUSR1, &act, NULL);
 	if (n == 1)
