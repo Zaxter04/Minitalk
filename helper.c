@@ -6,7 +6,7 @@
 /*   By: zasoulai <zasoulai@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/11 15:42:15 by zasoulai          #+#    #+#             */
-/*   Updated: 2025/03/18 11:28:16 by zasoulai         ###   ########.fr       */
+/*   Updated: 2025/03/20 10:31:33 by zasoulai         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,18 @@
 void	ft_putchar(char c)
 {
 	write(1, &c, 1);
+}
+
+void	ft_putstr(char *str)
+{
+	int	i;
+
+	i = 0;
+	while (str[i])
+	{
+		write(1, &str[i], 1);
+		i++;
+	}
 }
 
 void	ft_putnbr(int n)
@@ -44,7 +56,7 @@ long	ft_atoi(char *str)
 	res = 0;
 	i = 0;
 	if (str[i] == '\0')
-		return(-1);
+		return (-1);
 	while (str[i])
 	{
 		if ((str[i] >= '0' && str[i] <= '9'))
@@ -55,12 +67,3 @@ long	ft_atoi(char *str)
 	}
 	return (res);
 }
-
-
-
-
-
-
-
-
-
